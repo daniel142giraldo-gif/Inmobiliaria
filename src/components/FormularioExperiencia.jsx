@@ -6,9 +6,74 @@ function FormularioExperiencia({ siguiente, anterior, persona, setpersona }) {
         empresa: "",
         cargo: "",
         tiempo: "",
-        funciones: "",
-        habilidades: "",
+        funciones: [],
+        habilidades: [],
     });
+
+    const [NuevaFuncion, setNuevaFuncion] = useState("");
+    const [NuevaHabilidad, setNuevaHabilidad] = useState("");
+
+    const agregarFuncion = () => {
+
+        if (NuevaFuncion.trim() === "") {
+            alert("Ingrese una función.");
+            return;
+        }
+    
+        setNuevaexperiencia({
+            ...Nuevaexperiencia,
+            funciones: [
+                ...Nuevaexperiencia.funciones,
+                NuevaFuncion
+            ]
+        });
+    
+        setNuevaFuncion("");
+    };
+
+    const eliminarFuncion = (indice) => {
+
+        const funcionesActualizadas =
+            Nuevaexperiencia.funciones.filter(
+                (_, i) => i !== indice
+            );
+    
+        setNuevaexperiencia({
+            ...Nuevaexperiencia,
+            funciones: funcionesActualizadas
+        });
+    };
+
+    const agregarHabilidad = () => {
+
+        if (NuevaHabilidad.trim() === "") {
+            alert("Ingrese una habilidad.");
+            return;
+        }
+    
+        setNuevaexperiencia({
+            ...Nuevaexperiencia,
+            habilidades: [
+                ...Nuevaexperiencia.habilidades,
+                NuevaHabilidad
+            ]
+        });
+    
+        setNuevaHabilidad("");
+    };
+
+    const eliminarHabilidad = (indice) => {
+
+        const habilidadesActualizadas =
+            Nuevaexperiencia.habilidades.filter(
+                (_, i) => i !== indice
+            );
+    
+        setNuevaexperiencia({
+            ...Nuevaexperiencia,
+            habilidades: habilidadesActualizadas
+        });
+    };
 
     const actualizar = (campo, valor) => {
         setNuevaexperiencia({
@@ -30,19 +95,20 @@ function FormularioExperiencia({ siguiente, anterior, persona, setpersona }) {
             alert("Ingrese el tiempo de experiencia.");
             return;
         }
-        if (Nuevaexperiencia.funciones.trim() === "") {
-            alert("Ingrese las funciones desempeñadas.");
+        if (Nuevaexperiencia.funciones.length === 0) {
+            alert("Agregue al menos una función desempeñada.");
             return;
         }
-        if (Nuevaexperiencia.habilidades.trim() === "") {
-            alert("Ingrese las habilidades técnicas.");
+        if (Nuevaexperiencia.habilidades.length === 0) {
+            alert("Agregue al menos una habilidad técnica.");
             return;
         }
 
         setpersona({
             ...persona,
             experiencias: [
-                ...persona.experiencias, Nuevaexperiencia
+                ...(persona.experiencias || []),
+                Nuevaexperiencia
             ]
         });
 
@@ -50,18 +116,19 @@ function FormularioExperiencia({ siguiente, anterior, persona, setpersona }) {
             empresa: "",
             cargo: "",
             tiempo: "",
-            funciones: "",
-            habilidades: "",
+            funciones: [],
+            habilidades: [],
         });
-
+        setNuevaFuncion("");
+        setNuevaHabilidad("");
     };
 
     const eliminarExperiencia = (indice) => {
 
         const experienciasActualizadas =
-            persona.experiencias.filter(
-                (_, i) => i !== indice
-            );
+        (persona.experiencias || []).filter(
+            (_, i) => i !== indice
+        );
         setpersona({
             ...persona,
             experiencias: experienciasActualizadas
@@ -102,15 +169,93 @@ function FormularioExperiencia({ siguiente, anterior, persona, setpersona }) {
                     </div>
                     <div className="grupo">
                         <label>Funciones desempeñadas</label>
-                        <input type="text" placeholder="Ingrese sus funciones desempeñadas" 
-                        value={Nuevaexperiencia.funciones}
-                        onChange={(e) => actualizar("funciones", e.target.value)} />
+                    
+                        <div className="cursos-agregar">
+                            <input
+                                type="text"
+                                placeholder="Ejemplo: Atención al cliente"
+                                value={NuevaFuncion}
+                                onChange={(e) => setNuevaFuncion(e.target.value)}
+                            />
+                    
+                            <button
+                                type="button"
+                                onClick={agregarFuncion}
+                            >
+                                + Agregar función
+                            </button>
+                        </div>
+                    
+                        <div className="lista-cursos">
+                            {
+                                Nuevaexperiencia.funciones.map(
+                                    (funcion, indice) => (
+                                        <div
+                                            className="curso"
+                                            key={indice}
+                                        >
+                                            <span>
+                                                {funcion}
+                                            </span>
+                    
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    eliminarFuncion(indice)
+                                                }
+                                            >
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    )
+                                )
+                            }
+                        </div>
                     </div>
                     <div className="grupo">
-                        <label>Habilidades Tecnicas</label>
-                        <input type="text" placeholder="Ingrese sus habilidades" 
-                        value={Nuevaexperiencia.habilidades}
-                        onChange={(e) => actualizar("habilidades", e.target.value)} />
+                        <label>Habilidades Técnicas</label>
+                    
+                        <div className="cursos-agregar">
+                            <input
+                                type="text"
+                                placeholder="Ejemplo: React"
+                                value={NuevaHabilidad}
+                                onChange={(e) => setNuevaHabilidad(e.target.value)}
+                            />
+                    
+                            <button
+                                type="button"
+                                onClick={agregarHabilidad}
+                            >
+                                + Agregar habilidad
+                            </button>
+                        </div>
+                    
+                        <div className="lista-cursos">
+                            {
+                                Nuevaexperiencia.habilidades.map(
+                                    (habilidad, indice) => (
+                                        <div
+                                            className="curso"
+                                            key={indice}
+                                        >
+                                            <span>
+                                                {habilidad}
+                                            </span>
+                    
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    eliminarHabilidad(indice)
+                                                }
+                                            >
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    )
+                                )
+                            }
+                        </div>
                     </div>
                     <div className="grupo">
 
@@ -144,17 +289,26 @@ function FormularioExperiencia({ siguiente, anterior, persona, setpersona }) {
                                             Tiempo: {experiencia.tiempo}
                                         </p>
 
-                                        <p>
-                                            Funciones:
-                                            {" "}
-                                            {experiencia.funciones}
-                                        </p>
+                                        <p>Funciones:</p>
 
-                                        <p>
-                                            Habilidades:
-                                            {" "}
-                                            {experiencia.habilidades}
-                                        </p>
+                                        <ul>
+                                            {experiencia.funciones.map((funcion, i) => (
+                                                <li key={i}>
+                                                    {funcion}
+                                                </li>
+                                            ))}
+                                        </ul>
+
+                                        <p>Habilidades:</p>
+
+
+                                        <ul>
+                                            {experiencia.habilidades.map((habilidad, i) => (
+                                                <li key={i}>
+                                                    {habilidad}
+                                                </li>
+                                            ))}
+                                        </ul>
 
 
                                         <button
