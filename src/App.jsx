@@ -2,88 +2,140 @@ import { useState } from 'react'
 
 import Header from './components/header.jsx'
 import Footer from './components/footer.jsx'
-import FormularioDatos from './components/FormulariosDatos.jsx'
-import FormularioAcademico from './components/FormularioAcademico.jsx'
-import FormularioExperiencia from './components/FormularioExperiencia.jsx'
+import RegistroUsuario from './components/RegistroUsuario.jsx'
+import Login from './components/Login.jsx'
+import FormulariosInmueble from './components/FormulariosInmueble.jsx'
+import ListaInmueble from './components/ListaInmueble.jsx'
+import DetalleInmueble from './components/DetalleInmueble.jsx'
+import FormularioCita from './components/FormularioCita.jsx'
+import ListaCitas from './components/ListaCitas.jsx'
 import VistaPrevia from './components/VistaPrevia.jsx'
+import TarjetaInmueble from './components/TarjetaInmueble.jsx'
 import './App.css'
 
 function App() {
 
-  const [paso, setPaso] = useState(1);
+    const [usuario, setusuario] = useState(null);
+    const [usuarios, setusuarios] = useState([]);
+    const [inmuebles, setinmuebles] = useState([]);
+    const [inmuebleseleccionado, setinmuebleseleccionado] = useState(null);
+    const [estado, setestado] = useState(null);
+    const [citas, setcitas] = useState([]);
+    const [vista, setvista] = useState("login");
 
-  const [persona, setpersona] = useState({
-    foto: null,
-    nombre: "",
-    edad: "",
-    ciudad: "",
-    correo: "",
-    programa: "",
-    ficha: "",
-    jornada: "Mañana",
+    let contenido;
 
+    if (vista === "login") {
+        contenido = (
+            <Login
+                usuarios={usuarios}
+                setusuario={setusuario}
+                setvista={setvista}
+            />
+        );
+    }
 
+    else if (vista === "registro") {
+        contenido = (
+            <RegistroUsuario
+                usuarios={usuarios}
+                setusuarios={setusuarios}
+                setvista={setvista}
+            />
+        );
+    }
 
-    nivel: "",
-    institucion: "",
-    titulo: "",
-    anio: "",
-    cursos: [],
+    else if (vista === "inicio") {
+        contenido = (
+            <VistaPrevia
+                usuario={usuario}
+                setusuario={setusuario}
+                setvista={setvista}
+                citas={citas}
+            />
+        );
+    }
 
+    else if (vista === "registrarInmueble") {
+        contenido = (
+            <FormulariosInmueble
+                usuario={usuario}
+                inmuebles={inmuebles}
+                setinmuebles={setinmuebles}
+                setvista={setvista}
+            />
+        );
+    }
 
+    else if (vista === "inmuebles") {
+        contenido = (
+            <ListaInmueble
+                usuario={usuario}
+                inmuebles={inmuebles}
+                setvista={setvista}
+                setinmuebleseleccionado={setinmuebleseleccionado}
+                setinmuebles={setinmuebles}
+                estado={estado}
+                setestado={setestado}
+            />
+        );
+    }
 
-    experiencias: [],
+    else if (vista === "detalle") {
+        contenido = (
+            <DetalleInmueble
+                setvista={setvista}
+                inmueble={inmuebleseleccionado}
+            />
+        );
+    }
 
-  });
-  console.log("Paso actual:", paso);
+    else if (vista === "solicitarCita") {
+        contenido = (
+            <FormularioCita
+                usuario={usuario}
+                citas={citas}
+                setcitas={setcitas}
+                setvista={setvista}
+            />
+        );
+    }
 
-  return (
-    <>
-    <div className="contenedor">
-      <header>
-      {
-        paso === 1 && (
-        <FormularioDatos 
-          persona={persona}
-          setpersona={setpersona}
-          siguiente={() => setPaso(2)}
-        />
-      ) 
-      }
+    else if (vista === "citas") {
+        contenido = (
+            <ListaCitas
+                usuario={usuario}
+                citas={citas}
+                setcitas={setcitas}
+                setvista={setvista}
+            />
+        );
+    }
 
-      {
-        paso === 2 && (<FormularioAcademico 
-          persona={persona}
-          setpersona={setpersona}
-          siguiente={() => setPaso(3)}
-          anterior={() => setPaso(1)}
-        /> 
-      )
-      }
+    else if (vista === "tarjeta") {
+        contenido = (
+            <TarjetaInmueble
+                usuario={usuario}
+                citas={citas}
+                setvista={setvista}
+            />
+        );
+    }
+  
+    return (
+        <>
+            <Header
+                usuario={usuario}
+                setvista={setvista}
+            />
 
-      {
-        paso === 3 && (<FormularioExperiencia 
-          persona={persona}
-          setpersona={setpersona}
-          siguiente={() => setPaso(4)}
-          anterior={() => setPaso(2)}
-        />
-      )
-      }
-      {
-        paso === 4 && (<VistaPrevia 
-          persona={persona}
-          anterior={() => setPaso(3)}
-        />
-      )
-      }
+            <main>
+                {contenido}
+            </main>
 
-      
-      </header>
-    </div>
-      <Footer />
-    </>
-  )
-}
-
+            <Footer />
+        </>
+    );
+}    
+    
 export default App

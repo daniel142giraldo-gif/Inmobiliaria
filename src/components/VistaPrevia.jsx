@@ -1,179 +1,196 @@
-function VistaPrevia({ persona, anterior }) {
+function VistaPrevia({usuario, setusuario, setvista, citas}) {
 
-    return (
-        <div className="Formulario">
+    const RegistrarInmueble = (e) => {
+        e.preventDefault();
+        if (setvista) {
+            setvista("registrarInmueble");
+            };
+        }
 
-            <h2>Vista Previa - Hoja de Vida</h2>
+        const VerInmuebles = (e) => {
+        e.preventDefault();
+        if (setvista) {
+            setvista("inmuebles");
+            };
+        }
 
+    const VerCitas = (e) => {
+    e.preventDefault();
+    if (setvista) {
+        setvista("citas");
+        };
+    }
 
+    const citasAceptadas = citas.filter(
+        (cita) => cita.estado === "Cita aceptada"
+    );
 
-            <h3>Datos Personales</h3>
+    const CerrarSesion = () => {
+    
+        setusuario(null);
+        setvista("login");
+    
+    };
+    
+    
+        if(usuario.rol === "Cliente") {
+        return (
+            <>
+            <div className="panel">
 
-            <table className="tabla">
-
-                <tbody>
-
-                    <tr>
-                        <th>Nombre completo</th>
-                        <td>{persona.nombre}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Edad</th>
-                        <td>{persona.edad}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Ciudad</th>
-                        <td>{persona.ciudad}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Correo electrónico</th>
-                        <td>{persona.correo}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Programa de formación</th>
-                        <td>{persona.programa}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Número de ficha</th>
-                        <td>{persona.ficha}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Jornada</th>
-                        <td>{persona.jornada}</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-
-
-            <h3>Información Académica</h3>
-
-            <table className="tabla">
-
-                <tbody>
-
-                    <tr>
-                        <th>Nivel de formación</th>
-                        <td>{persona.nivel}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Institución</th>
-                        <td>{persona.institucion}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Título obtenido</th>
-                        <td>{persona.titulo}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Año de graduación</th>
-                        <td>{persona.anio}</td>
-                    </tr>
-
-                    <tr>
-                        <th>Cursos realizados</th>
-
-                        <td>
-
-                            {persona.cursos && persona.cursos.length > 0 ? (
-
-                                <ul className="lista-cursos">
-
-                                    {persona.cursos.map(
-                                        (curso, indice) => (
-                                            <li key={indice}>
-                                                {curso}
-                                            </li>
-                                        )
-                                    )}
-
-                                </ul>
-
-                            ) : (
-
-                                <span>No se han registrado cursos</span>
-
-                            )}
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-
-
-            <h3>Experiencia Laboral</h3>
-
-                {persona.experiencias?.length > 0 ? (
-                
-                    persona.experiencias.map((experiencia, indice) => (
-                
-                        <table className="tabla" key={indice}>
-                            <tbody>
-                
-                                <tr>
-                                    <th>Empresa</th>
-                                    <td>{experiencia.empresa}</td>
-                                </tr>
-                
-                                <tr>
-                                    <th>Cargo</th>
-                                    <td>{experiencia.cargo}</td>
-                                </tr>
-                
-                                <tr>
-                                    <th>Tiempo de experiencia</th>
-                                    <td>{experiencia.tiempo}</td>
-                                </tr>
-                
-                                <tr>
-                                    <th>Funciones desempeñadas</th>
-                                    <td>{experiencia.funciones}</td>
-                                </tr>
-                
-                                <tr>
-                                    <th>Habilidades técnicas</th>
-                                    <td>{experiencia.habilidades}</td>
-                                </tr>
-                
-                            </tbody>
-                        </table>
-                
-                    ))
-                
-                ) : (
-
-                    <p>No se han registrado experiencias laborales.</p>
-                
-                )}
-
-
-            <div className="boton2">
-
-                <button
-                    type="button"
-                    onClick={anterior}
-                >
-                    Anterior
+                <h1>Tu inmueble en casa</h1>
+    
+                <h2>Panel del Cliente</h2>
+    
+                <p>Bienvenido, {usuario.nombre}</p>
+    
+                <p>Aqui podras consultar inmuebles y solicitar citas</p>
+    
+            </div>
+            <div className='botones'>
+                <button type="button" onClick={VerInmuebles}>
+                    Ver inmuebles
                 </button>
-
             </div>
 
-        </div>
-    );
+            <button className='boton' onClick={CerrarSesion}>
+                Cerrar sesion
+            </button>
+
+            </>
+        );
+    }
+
+    if(usuario.rol === "Inmobiliaria") {
+        return (
+            <>
+            <div className="panel">
+                <h1>Tu inmueble en casa</h1>
+    
+                <h2>Panel Inmobiliaria</h2>
+    
+                <p>Bienvenido, {usuario.nombre}</p>
+    
+                <p>Aqui podras consultar inmuebles y ver las solicitudes de citas</p>
+    
+                <button className='boton' onClick={CerrarSesion}>
+                    Cerrar sesion
+                </button>
+                <button className='boton' type="button" onClick={RegistrarInmueble}>
+                    Registrar inmueble
+                </button>
+                <button className='boton' type="button" onClick={VerInmuebles}>
+                    Ver inmuebles
+                </button>
+            </div>
+            <div>
+                <h2>Citas aceptadas</h2>
+    
+                {citasAceptadas.length > 0 ? (
+    
+                    <div className="tarjetasInmuebles">
+    
+                        {citasAceptadas.map((cita) => (
+    
+                            <div
+                                key={cita.id}
+                                className="tarjetaInmueble"
+                            >
+    
+                                <div className="informacionBasica">
+    
+                                    <h3>Cita del dia {cita.fecha}</h3>
+    
+                                    <p>
+                                        Fecha: {cita.fecha}
+                                    </p>
+    
+                                    <p>
+                                        Hora: {cita.hora}
+                                    </p>
+    
+                                    <p>
+                                        Mensaje: {cita.mensaje}
+                                    </p>
+    
+                                </div>
+    
+    
+                            </div>
+    
+                        ))}
+    
+                    </div>
+    
+                ) : (
+    
+                    <p>
+                        No hay citas registradas.
+                    </p>
+    
+                )}
+    
+            </div>
+
+            <div className='botones'>
+                <button
+                    type="button"
+                    onClick={VerCitas}
+                >
+                    Ver citas
+                </button>
+            </div>
+
+            
+            </>
+        );
+    }
 }
 
 export default VistaPrevia;
+            /*<div>
+                <h2>Citas solicitadas</h2>
+
+                {citas.map((cita,indice) => (
+                    <div
+                        key={cita.indice}
+                        className="tarjetaInmueble"
+                    >
+                        <div className="informacionBasica">
+
+                            <p>
+                                Fecha: {cita.fecha}
+                            </p>
+
+                            <p>
+                                Hora: {cita.hora}
+                            </p>
+
+                            <p>
+                                Mensaje: {cita.mensaje}
+                            </p> 
+
+                        </div>
+                        <div>
+                            <button
+                                type="button"
+                                onClick={() => DetalleInmueble(indice)}
+                            >
+                                Aceptar
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => DetalleInmueble(indice)}
+                            >
+                                Pendiente
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => DetalleInmueble(indice)}
+                            >
+                                Rechazar
+                            </button>
+                        </div>
+                    </div>
+                ))}
+            </div>*/
